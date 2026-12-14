@@ -22,13 +22,14 @@ and that the confirmation message with the order details is displayed.
 
 ## Requirements
 
-- **JDK 21** (the build uses a Java 21 toolchain).
+- **JDK 21 or newer** (tested with JDK 21 and JDK 25). The code is compiled with
+  `--release 21`, and Gradle 9.3.1 runs on Java 17–27.
 - **Google Chrome** installed.
 - **Internet connection**: Gradle downloads the dependencies, Serenity resolves
   ChromeDriver automatically and the DemoBlaze store is online.
 
 You do not need Gradle or Maven installed: the project includes the **Gradle Wrapper**
-(`gradlew`).
+(`gradlew`). On Windows use `gradlew.bat`.
 
 ## How to run it
 
@@ -45,7 +46,22 @@ cd /home/formos/Documents/SJZR/demoblaze-serenity
 ./gradlew test --rerun-tasks
 ```
 
-On Windows use `gradlew.bat` instead of `./gradlew`.
+On Windows use `gradlew.bat` instead of `./gradlew`:
+
+```bat
+cd C:\path\to\demoblaze-serenity
+gradlew.bat clean test
+gradlew.bat clean test -Dheadless.mode=false
+```
+
+If the wrong Java version is picked up, point `JAVA_HOME` to your JDK 21+ installation:
+
+```bat
+set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.11.9-hotspot
+gradlew.bat clean test
+```
+
+(PowerShell: `$env:JAVA_HOME="C:\...\jdk-21"`.)
 
 You can also point the tests to a different URL:
 
