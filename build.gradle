@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.3.2'
+}
+
+group = 'com.demoblaze'
+version = '1.0.0'
+description = 'BDD test that buys two products on DemoBlaze using Serenity BDD, Cucumber and the Screenplay pattern.'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+ext {
+    serenityVersion = '4.3.4'
+    junitVersion = '4.13.2'
+    assertjVersion = '3.26.3'
+    logbackVersion = '1.5.8'
+}
+
+dependencies {
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+    testImplementation "junit:junit:${junitVersion}"
+    testImplementation "org.assertj:assertj-core:${assertjVersion}"
+    testImplementation "ch.qos.logback:logback-classic:${logbackVersion}"
+}
+
+test {
+    useJUnit()
+    include '**/PurchaseRunner.class'
+
+    // Values can be overridden from the command line:
+    // ./gradlew test -Dheadless.mode=false
+    systemProperty 'webdriver.driver', System.getProperty('webdriver.driver', 'chrome')
+    systemProperty 'headless.mode', System.getProperty('headless.mode', 'true')
+    systemProperty 'store.url', System.getProperty('store.url', 'https://www.demoblaze.com/')
+
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat = 'full'
+        showStandardStreams = true
+    }
+}
+
+serenity {
+    outputDirectory = 'target/site/serenity'
+}
+
+// Generates the Serenity HTML report after the tests, even if they fail.
+tasks.named('test') {
+    finalizedBy 'aggregate'
+}
