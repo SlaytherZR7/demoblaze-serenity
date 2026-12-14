@@ -141,7 +141,8 @@ src/test/
 │   ├── configuration/  TestConfiguration.java   # Store URL
 │   ├── execution/      PurchaseRunner.java      # Cucumber + Serenity runner
 │   ├── hooks/          ScenarioSetup            # Actor stage (OnlineCast)
-│   ├── interactions/   AcceptTheAlert, ClearTheCookies
+│   ├── interactions/   AcceptTheAlert, ClearTheCookies,
+│   │                   ClickUsingJavaScript
 │   ├── models/         BuyerDetails             # Purchase form data
 │   ├── pages/          HomePage, ProductPage, CartPage, OrderForm
 │   ├── questions/      TheProductsInTheCart, TheConfirmationMessage

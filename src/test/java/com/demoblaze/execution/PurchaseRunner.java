@@ -5,8 +5,8 @@ import net.serenitybdd.cucumber.CucumberWithSerenity;
 import org.junit.runner.RunWith;
 
 /**
- * Test runner. Run it with Maven:
- * ./mvnw clean verify
+ * Test runner. Run it with Gradle:
+ * ./gradlew clean test
  */
 @RunWith(CucumberWithSerenity.class)
 @CucumberOptions(
