@@ -49,10 +49,41 @@ cd /home/formos/Documents/SJZR/demoblaze-serenity
 On Windows use `gradlew.bat` instead of `./gradlew`:
 
 ```bat
+:: Command Prompt (cmd.exe)
 cd C:\path\to\demoblaze-serenity
 gradlew.bat clean test
 gradlew.bat clean test -Dheadless.mode=false
 ```
+
+### Windows / PowerShell: quote `-D` options
+
+PowerShell splits arguments that contain dots, so this **fails**:
+
+```powershell
+.\gradlew.bat clean test -Dheadless.mode=false
+# > Task '.mode=false' not found in root project 'demoblaze-serenity'
+```
+
+Two ways to run it correctly:
+
+```powershell
+# 1) Quote the whole option
+.\gradlew.bat clean test "-Dheadless.mode=false"
+
+# 2) Or use the equivalent Gradle project properties (no dots, no quoting needed)
+.\gradlew.bat clean test -Pheadless=false
+```
+
+Available properties:
+
+| Visible browser | Headless (default) | System property | Project property |
+|---|---|---|---|
+| `-Pheadless=false` | `-Pheadless=true` | `-Dheadless.mode` | `-Pheadless` |
+| `-Pdriver=firefox` | `-Pdriver=chrome` | `-Dwebdriver.driver` | `-Pdriver` |
+| `-PstoreUrl=...` | — | `-Dstore.url` | `-PstoreUrl` |
+
+In the classic Command Prompt (`cmd.exe`) the `-D` form works without quotes:
+`gradlew.bat clean test -Dheadless.mode=false`.
 
 If the wrong Java version is picked up, point `JAVA_HOME` to your JDK 21+ installation:
 
@@ -68,6 +99,18 @@ You can also point the tests to a different URL:
 ```bash
 ./gradlew clean test -Dstore.url=https://www.demoblaze.com/
 ```
+
+## About the "[Incubating] Problems report" message
+
+After the build, Gradle 9 prints a line like:
+
+```
+[Incubating] Problems report is available at: file:///.../build/reports/problems/problems-report.html
+```
+
+That is **informational**, not an error: Gradle 9 stores deprecations and warnings in
+an HTML file. The build only failed because of the `Task '.mode=false' not found`
+message above (the unquoted PowerShell option).
 
 ## Report
 

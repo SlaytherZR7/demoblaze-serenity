@@ -36,15 +36,24 @@ dependencies {
     testImplementation "ch.qos.logback:logback-classic:${logbackVersion}"
 }
 
+// Command line overrides. Each value can be set in two ways:
+//   -Dheadless.mode=false   (system property; in PowerShell it must be quoted)
+//   -Pheadless=false        (Gradle project property; safer on Windows/PowerShell)
+def overrideProperty = { String systemPropertyName, String projectPropertyName, String defaultValue ->
+    def value = System.getProperty(systemPropertyName)
+    if (value == null) {
+        value = project.findProperty(projectPropertyName)
+    }
+    return value == null ? defaultValue : value.toString()
+}
+
 test {
     useJUnit()
     include '**/PurchaseRunner.class'
 
-    // Values can be overridden from the command line:
-    // ./gradlew test -Dheadless.mode=false
-    systemProperty 'webdriver.driver', System.getProperty('webdriver.driver', 'chrome')
-    systemProperty 'headless.mode', System.getProperty('headless.mode', 'true')
-    systemProperty 'store.url', System.getProperty('store.url', 'https://www.demoblaze.com/')
+    systemProperty 'webdriver.driver', overrideProperty('webdriver.driver', 'driver', 'chrome')
+    systemProperty 'headless.mode', overrideProperty('headless.mode', 'headless', 'true')
+    systemProperty 'store.url', overrideProperty('store.url', 'storeUrl', 'https://www.demoblaze.com/')
 
     testLogging {
         events 'passed', 'skipped', 'failed'
